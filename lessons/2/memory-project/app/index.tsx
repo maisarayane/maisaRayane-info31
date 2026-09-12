@@ -9,7 +9,7 @@ import {
 } from "react-native";
 
 // TODO 1: troque string por "Relato" | "Lugar" | "Celebração".
-type CategoriaMemoria = string;
+type CategoriaMemoria = "Relato" | "Lugar" | "Celebração";
 
 interface Memoria {
   id: number;
@@ -17,8 +17,9 @@ interface Memoria {
   comunidade: string;
   categoria: CategoriaMemoria;
   resumo: string;
-  // TODO 2: acrescente ano como propriedade number opcional.
+  ano?: number;
 }
+// TODO 2: acrescente ano como propriedade number opcional.
 
 // Dados inteiramente fictícios para uso didático.
 const MEMORIAS: Memoria[] = [
@@ -28,14 +29,18 @@ const MEMORIAS: Memoria[] = [
     comunidade: "Comunidade Fictícia A",
     categoria: "Relato",
     resumo: "Um relato simulado sobre caminhos usados entre casas e roçados.",
+    ano: 2024,
   },
+  
   {
     id: 2,
     titulo: "Praça das conversas",
     comunidade: "Comunidade Fictícia B",
     categoria: "Lugar",
     resumo: "Uma descrição simulada de um espaço de encontro comunitário.",
+    ano: 2025,
   },
+
   {
     id: 3,
     titulo: "Celebração da colheita",
@@ -50,6 +55,12 @@ type CartaoMemoriaProps = {
   selecionada: boolean;
   aoSelecionar: (id: number) => void;
 };
+function criarLegenda(memoria: Memoria): string {
+  if (memoria.ano !== undefined) {
+    return `${memoria.categoria} · ${memoria.comunidade} · ${memoria.ano}`;
+  }
+  return `${memoria.categoria} · ${memoria.comunidade}`;
+}
 
 function CartaoMemoria({
   memoria,
@@ -64,7 +75,7 @@ function CartaoMemoria({
       <Text style={styles.tituloCartao}>{memoria.titulo}</Text>
       {/* TODO 3: crie criarLegenda(memoria: Memoria): string e use aqui. */}
       <Text style={styles.legenda}>
-        {memoria.categoria} · {memoria.comunidade}
+        {criarLegenda(memoria)}
       </Text>
       <Text style={styles.acao}>
         {selecionada ? "Toque para fechar" : "Toque para conhecer"}
@@ -81,8 +92,11 @@ export default function Index() {
   );
 
   function alternarSelecao(id: number): void {
-    // TODO 4: se o mesmo id já estiver selecionado, grave null.
-    setIdSelecionada(id);
+    if (idSelecionada === id) {
+      setIdSelecionada(null);
+    } else {
+      setIdSelecionada(id);
+    }
   }
 
   return (
@@ -114,6 +128,11 @@ export default function Index() {
             <Text style={styles.textoDetalhes}>
               {memoriaSelecionada.resumo}
             </Text>
+            {memoriaSelecionada.ano !== undefined && (
+              <Text style={styles.anoDetalhes}>
+                {memoriaSelecionada.ano}
+              </Text>
+            )}
             {/* TODO 5: mostre o ano somente quando ele existir. */}
           </View>
         ) : (
@@ -208,6 +227,12 @@ const styles = StyleSheet.create({
     color: "#F0FDF4",
     fontSize: 15,
     lineHeight: 22,
+    marginTop: 8,
+  },
+  anoDetalhes: {
+    color: "#DCFCE7",
+    fontSize: 14,
+    fontWeight: "700",
     marginTop: 8,
   },
   vazio: {
