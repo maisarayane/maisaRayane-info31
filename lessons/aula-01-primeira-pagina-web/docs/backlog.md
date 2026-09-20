@@ -4,21 +4,21 @@
 
 ## P1 — Entender a proposta
 
-**Como** visitante, **quero** compreender a proposta **para** saber qual problema o projeto pretende resolver.
+Como visitante, quero conhecer a proposta da biblioteca para saber como ela pode me ajudar.
 
-**Critério observável:** título e descrição aparecem sem erros na página.
+Critério observável: título e descrição da biblioteca aparecem sem erros na página.
 
 ## P2 — Registrar interesse
 
-**Como** visitante, **quero** marcar interesse **para** indicar que a proposta é relevante para mim.
+Como visitante, quero marcar interesse na biblioteca para indicar que gostaria de conhecer o projeto.
 
-**Critério observável:** o botão produz uma confirmação visível.
+Critério observável: o botão produz uma confirmação visível.
 
 ## P3 — Receber retorno da ação
 
-**Como** visitante, **quero** visualizar uma mensagem **para** saber que meu clique foi reconhecido.
+Como visitante, quero visualizar uma mensagem para saber que meu interesse foi registrado.
 
-**Critério observável:** o texto de status muda após o clique.
+Critério observável: o texto de status muda após o clique.
 
 ## Ideias para depois
 
