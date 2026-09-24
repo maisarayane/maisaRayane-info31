@@ -2,7 +2,7 @@
   <header class="app-header">
     <p class="eyebrow">IFMA · Projeto Integrador</p>
     <h1>Projeto Integrador Web</h1>
-    <p>Primeiro protótipo organizado com Vue 3.</p>
+    <p>Uma proposta para apresentar o projeto de uma forma mais clara e organizada.</p>
   </header>
 </template>
 

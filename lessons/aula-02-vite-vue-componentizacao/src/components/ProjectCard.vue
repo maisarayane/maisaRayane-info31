@@ -1,7 +1,7 @@
 <template>
   <article class="project-card">
     <p class="label">Desafio inicial</p>
-    <h2>Problema observado</h2>
+    <h2>Desafio do projeto</h2>
     <p>Como tornar as informações do projeto mais claras para a comunidade?</p>
     <button type="button">Marcar interesse</button>
   </article>
