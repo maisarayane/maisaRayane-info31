@@ -14,12 +14,20 @@ export function CartaoMemoria({ memoria, selecionada, aoSelecionar }: CartaoMemo
   return (
     <Pressable
       onPress={() => aoSelecionar(memoria.id)}
-      style={[styles.cartao, selecionada && styles.cartaoSelecionado]}
+      accessibilityRole="button"
+      accessibilityLabel={`${memoria.titulo}. ${criarLegenda(memoria)}`}
+      accessibilityHint={selecionada ? "Toque para fechar os detalhes" : "Toque para conhecer esta memória"}
+      accessibilityState={{ selected: selecionada }}
+      style={({ pressed }) => [
+        styles.cartao,
+        selecionada && styles.cartaoSelecionado,
+        pressed && styles.cartaoPressionado,
+      ]}
     >
       <Text style={styles.titulo}>{memoria.titulo}</Text>
       <Text style={styles.legenda}>{criarLegenda(memoria)}</Text>
       <Text style={styles.acao}>
-        {selecionada ? "Toque para fechar" : "Toque para conhecer"}
+        {selecionada ? "- Toque aqui para fechar" : "+ Toque aqui para conhecer"}
       </Text>
     </Pressable>
   );
@@ -30,8 +38,12 @@ const styles = StyleSheet.create({
     backgroundColor: "#FFFFFF", borderColor: "#CBD5E1", borderWidth: 2,
     borderRadius: 12, padding: 16, marginBottom: 12,
   },
+
   cartaoSelecionado: { backgroundColor: "#F0FDF4", borderColor: "#2F9E41" },
+  cartaoPressionado: { opacity: 0.75, transform: [{ scale: 0.98 }],
+  },
   titulo: { color: "#0F172A", fontSize: 18, fontWeight: "700" },
   legenda: { color: "#475569", fontSize: 14, marginTop: 5 },
-  acao: { color: "#166534", fontSize: 14, fontWeight: "700", marginTop: 10 },
+  acao: { color: "#166534", fontSize: 16, fontWeight: "700", marginTop: 14, paddingVertical: 8, paddingHorizontal: 10, borderWidth: 1, borderColor: "#166534", borderRadius: 8, overflow: "hidden",},
 });
+ 
