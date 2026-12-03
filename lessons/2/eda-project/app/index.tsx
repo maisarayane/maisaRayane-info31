@@ -86,8 +86,8 @@ export default function Index() {
 
   // TODO 3: filtre os indicadores quando somenteAtencao for true.
   const indicadoresVisiveis = somenteAtencao
-    ? INDICADORES.filter((indicador) => indicador.situacao ===
-    "atencao") : INDICADORES;
+    ? INDICADORES.filter((indicador) => indicador.situacao === "atencao") 
+    : INDICADORES;
 
   function alternarFiltro(): void {
     // TODO 4: alterne com base no valor anterior.
