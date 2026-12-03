@@ -2,7 +2,7 @@
   <article class="project-card">
     <p class="label">Desafio inicial</p>
     <h2>Desafio do projeto</h2>
-    <p>Como tornar as informações do projeto mais claras para a comunidade?</p>
+    <p>Nosso objetivo é apresentar o projeto de forma simples e acessível para todos.</p>
     <button type="button">Marcar interesse</button>
   </article>
 </template>
