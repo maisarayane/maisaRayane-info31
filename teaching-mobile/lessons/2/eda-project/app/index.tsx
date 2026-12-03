@@ -8,7 +8,7 @@ import {
   View,
 } from "react-native";
 
-// TODO 1: troque string por "adequado" | "atencao".
+// Os tipos literais restringem os estados aceitos pelo indicador.
 type SituacaoIndicador = "adequado" | "atencao";
 
 type UnidadeIndicador = "%" | "p.p." | "estudantes";
@@ -51,7 +51,7 @@ const INDICADORES: IndicadorEDA[] = [
 ];
 
 function formatarValor(valor: number, unidade: UnidadeIndicador): string {
-  // TODO 2: use espaço antes de "estudantes" e não use espaço nos símbolos.
+  // Mantém o formato adequado para cada unidade.
   return unidade === "estudantes" ? `${valor} ${unidade}` : `${valor}${unidade}`;
 }
 
@@ -84,13 +84,13 @@ function CartaoIndicador({ indicador }: CartaoIndicadorProps) {
 export default function Index() {
   const [somenteAtencao, setSomenteAtencao] = useState<boolean>(false);
 
-  // TODO 3: filtre os indicadores quando somenteAtencao for true.
+  // O filtro é aplicado somente quando o controle está ativo.
   const indicadoresVisiveis = somenteAtencao
-    ? INDICADORES.filter((indicador) => indicador.situacao === "atencao") 
+    ? INDICADORES.filter((indicador) => indicador.situacao === "atencao")
     : INDICADORES;
 
   function alternarFiltro(): void {
-    // TODO 4: alterne com base no valor anterior.
+    // Usa o estado anterior para alternar o filtro com segurança.
     setSomenteAtencao((estadoAnterior: boolean) => !estadoAnterior);
   }
 
@@ -112,7 +112,7 @@ export default function Index() {
               {somenteAtencao ? "Mostrar todos" : "Somente atenção"}
             </Text>
           </Pressable>
-          {/* TODO 5: mostre indicadoresVisiveis.length. */}
+          {/* A contagem acompanha os indicadores atualmente visíveis. */}
           <Text style={styles.contagem}>{indicadoresVisiveis.length} exibidos</Text>
         </View>
 
