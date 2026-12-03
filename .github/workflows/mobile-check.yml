@@ -1,0 +1,42 @@
+name: Validar projetos mobile
+
+on:
+  push:
+    paths:
+      - "teaching-mobile/lessons/2/eda-project/**"
+      - "teaching-mobile/lessons/2/memory-project/**"
+      - ".github/workflows/mobile-check.yml"
+  pull_request:
+    paths:
+      - "teaching-mobile/lessons/2/eda-project/**"
+      - "teaching-mobile/lessons/2/memory-project/**"
+      - ".github/workflows/mobile-check.yml"
+  workflow_dispatch:
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        projeto:
+          - teaching-mobile/lessons/2/eda-project
+          - teaching-mobile/lessons/2/memory-project
+    defaults:
+      run:
+        working-directory: ${{ matrix.projeto }}
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ${{ matrix.projeto }}/package-lock.json
+      - name: Instalar dependências
+        run: npm ci
+      - name: Verificar TypeScript
+        run: npx tsc --noEmit
+      - name: Verificar dependências Expo
+        run: npx expo-doctor
