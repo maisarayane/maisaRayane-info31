@@ -1,0 +1,36 @@
+name: Verificar laboratório de estruturas
+
+on:
+  push:
+    paths:
+      - "teaching-mobile/lessons/extra/atividade-estruturas/**"
+      - ".github/workflows/estruturas-check.yml"
+  pull_request:
+    paths:
+      - "teaching-mobile/lessons/extra/atividade-estruturas/**"
+      - ".github/workflows/estruturas-check.yml"
+  workflow_dispatch:
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: teaching-mobile/lessons/extra/atividade-estruturas
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: teaching-mobile/lessons/extra/atividade-estruturas/package-lock.json
+      - name: Instalar dependências
+        run: npm ci
+      - name: Verificar ambiente
+        run: npm run doctor
+      - name: Corrigir e conferir desafios
+        run: npm run check
+      - name: Conferir tipos
+        run: npm run typecheck
