@@ -1,13 +1,9 @@
-<script setup>
-defineEmits(['interesse'])
-</script>
-
 <template>
   <article class="project-card">
     <p class="label">Desafio inicial</p>
     <h2>Desafio do projeto</h2>
     <p>Nosso objetivo é apresentar o projeto de forma simples e acessível para todos.</p>
-    <button type="button" @click="$emit('interesse')">Marcar interesse</button>
+    <button type="button">Marcar interesse</button>
   </article>
 </template>
 
@@ -17,8 +13,17 @@ defineEmits(['interesse'])
   background: #f4f7f5;
   border-left: 8px solid #1f8f3a;
 }
-.project-card h2 { margin: 0; color: #123d27; }
-.project-card > p:not(.label) { margin: 12px 0 20px; line-height: 1.6; }
+
+.project-card h2 {
+  margin: 0;
+  color: #123d27;
+}
+
+.project-card > p:not(.label) {
+  margin: 12px 0 20px;
+  line-height: 1.6;
+}
+
 .label {
   margin: 0 0 8px;
   color: #316b47;
@@ -27,6 +32,7 @@ defineEmits(['interesse'])
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
+
 button {
   padding: 12px 18px;
   color: #ffffff;
@@ -35,6 +41,14 @@ button {
   border: 0;
   border-radius: 4px;
 }
-button:hover { background: #004522; }
-button:focus-visible { outline: 3px solid #f3c623; outline-offset: 3px; }
+
+button:hover {
+  background: #004522;
+}
+
+button:focus-visible {
+  outline: 3px solid #f3c623;
+  outline-offset: 3px;
+}
 </style>
+
